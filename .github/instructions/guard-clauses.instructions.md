@@ -12,12 +12,12 @@ applyTo: "src/Krafted/Krafted.Guards/**/*.cs"
 - Name a guard after the invalid condition it detects, consistently with the established API. Preserve parameter order, default values, generic constraints, and overload behavior unless the task requires an API change.
 - Preserve the established optional-value contract: built-in guards skip null values except for Null, NullOrEmpty, and NullOrWhiteSpace. Distinguish null, empty, whitespace, and invalid non-null values according to each guard's current contract.
 - Treat exception type, message, ParamName, ActualValue, validation order, and custom-message behavior as observable contract details. Verify existing tests and callers before changing them; resolve documentation/implementation discrepancies explicitly instead of silently choosing a different contract.
-- Use CallerArgumentExpression on the corresponding value parameter when capturing an argument expression. Forward parameterName through nested validation so consumers see their expression rather than an internal variable or helper call.
+- When capturing a caller's argument expression, apply CallerArgumentExpression to the optional parameterName parameter and reference the validated value parameter by name in the attribute. Forward parameterName through nested validation so consumers receive the caller's expression or explicitly supplied name rather than an internal expression.
 
 ## Implementation boundaries
 
 - Reuse Validate<TParameter, TException> in GuardClauses/Guard.cs when it provides the required null, predicate, and exception semantics. Preserve its validation order, and avoid duplicating or bypassing that mechanism without a concrete requirement.
-- Create exceptions through ExceptionFactory.NewException<TException> and preserve its supported constructor mapping. Do not replace it with a BCL throw helper whose exception or message semantics differ from the guard contract.
+- Reuse ExceptionFactory.NewException<TException> when its constructor mapping supports the required exception contract. Preserve existing direct construction when the factory cannot represent that contract. Do not replace either approach with a BCL throw helper that changes exception type, parameter information, or message semantics.
 - Store default messages in Texts.resx and preserve the custom-message selection implemented by OrFallback. Change resource inputs rather than generated Texts.Designer.cs.
 - Create regular expressions through RegexFactory.NewRegex. Make any justified reuse, timeout, option, or generation changes at the appropriate factory/implementation boundary while preserving the public matching and failure contract.
 - Before implementing a guard algorithm, look for a supported BCL primitive or an existing guard with matching semantics. Reuse it when suitable and retain Krafted's fluent API and documented behavior.

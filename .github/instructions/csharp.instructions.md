@@ -35,7 +35,7 @@ applyTo: "**/*.cs"
 
 ## Asynchrony, cancellation, and concurrency
 
-- Use Task/Task<T> and the Async suffix for genuinely asynchronous operations. Reserve async void for event handlers that require it; keep simple synchronous computations synchronous.
+- Use Task/Task<T> as the default return types for genuinely asynchronous operations, and use the Async suffix for asynchronous methods. Reserve async void for event handlers that require it; keep simple synchronous computations synchronous.
 - Use async/await through the call chain. Avoid blocking with Result, Wait, or GetAwaiter().GetResult(), and do not discard an asynchronous operation without an explicit owner for completion, cancellation, and exceptions.
 - Use a native asynchronous API for I/O-bound work. Use Task.Run for CPU offloading only when the caller's execution model needs it; do not wrap asynchronous I/O or ordinary library methods in Task.Run to make them appear asynchronous.
 - Accept and propagate CancellationToken when an operation supports cooperative cancellation. Check cancellation at suitable boundaries, preserve cancellation as cancellation, and dispose cancellation registrations and linked token sources that the code owns.

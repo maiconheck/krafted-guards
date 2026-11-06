@@ -5,9 +5,9 @@ Perform an evidence-based, read-only review of the code, symbol, commit, or curr
 Read the relevant current implementation, tests, callers, and configuration before concluding. Review the complete selected scope for:
 
 - correctness, regressions, edge cases, validation order, and incomplete behavior;
-- public API, nullability, exception, message, argument-expression, and ownership contracts;
+- **Design by Contract (DbC)** obligations, public API, nullability, exception, message, argument-expression, and ownership contracts;
 - meaningful test assertions, relevant partitions and boundaries, and branches missed by the tests;
-- cohesion, coupling, encapsulation, dependencies, duplicated knowledge, ad hoc solutions, and unjustified complexity;
+- **High Cohesion**, **Low Coupling**, **Encapsulation**, **Explicit Dependencies**, duplicated knowledge under **Don't Repeat Yourself (DRY)**, ad hoc solutions, and unjustified complexity;
 - idiomatic modern C#, appropriate supported APIs, and valid conditional-compilation fallbacks for every configured target;
 - resource leaks, race conditions, cancellation failures, unobserved tasks, and security risks where applicable;
 - avoidable algorithmic work, allocation pressure, repeated enumeration, unbounded retention/concurrency, and costly regex behavior where relevant;
